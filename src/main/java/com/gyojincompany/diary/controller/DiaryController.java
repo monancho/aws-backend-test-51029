@@ -4,9 +4,11 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,6 +43,25 @@ public class DiaryController {
 		return diaryService.getDiary(id); //null 아니면 일기 엔티티가 반환
 	}
 	
+	//특정 id의 일기 수정하기
+	@PutMapping("/{id}")
+	public Diary updateDiary(@PathVariable("id") Long id, @RequestBody Diary diary) {
+//		System.out.println(id);
+//		System.out.println(diary.getId());
+//		System.out.println(diary.getContent());
+//		System.out.println(diary.getEmotionId());
+//		System.out.println(diary.getDate());
+		
+		//현재 diary->id는 없고, 나머지 content, date, emotionId는 채워진 상태
+		diary.setId(id); //id만 채워준 후 새로운 일기 쓰기 호출
+		return diaryService.writeDiary(diary); //새로 수정된 일기로 다시 db에 저장
+	}
+	
+	//특정 id 일기 삭제하기
+	@DeleteMapping("{/id}")
+	public void deleteDiary(@PathVariable("id") Long id) {
+		diaryService.deleteDiary(id);
+	}
 	
 
 }

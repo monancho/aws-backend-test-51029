@@ -29,6 +29,12 @@ public class DiaryService {
 		return diaryRepository.findById(id).orElse(null); 
 		//해당 id의 일기가 존재하면 반환되고, 없으면 null
 	}
-
+	
+	//특정 id의 일기 수정하기 -> update 생략 가능	
+	
+	//특정 id의 일기 삭제하기
+	public void deleteDiary(Long id) {
+		diaryRepository.deleteById(id);		
+	}
 	
 }
