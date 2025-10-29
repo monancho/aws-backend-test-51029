@@ -3,6 +3,7 @@ package com.gyojincompany.diary.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,13 +17,21 @@ import org.springframework.web.bind.annotation.RestController;
 import com.gyojincompany.diary.entity.Diary;
 import com.gyojincompany.diary.service.DiaryService;
 
+import io.awspring.cloud.s3.S3Operations;
+
 @RestController
 @RequestMapping("/api/diary")
-@CrossOrigin(origins = "http://localhost:3000")
+//@CrossOrigin(origins = "http://localhost:3000")
 public class DiaryController {
 	
 	@Autowired
 	private DiaryService diaryService;
+	
+	@Autowired
+	private S3Operations s3Operations;
+	
+	@Value("${spring.cloud.aws.s3.bucket}")
+	private String bucketName;
 	
 	//새 일기 쓰기
 	@PostMapping
@@ -58,7 +67,7 @@ public class DiaryController {
 	}
 	
 	//특정 id 일기 삭제하기
-	@DeleteMapping("{/id}")
+	@DeleteMapping("/{id}")
 	public void deleteDiary(@PathVariable("id") Long id) {
 		diaryService.deleteDiary(id);
 	}
